@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسوعة الإمام الصادق (ع) | المطور عبدالله فراس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dark-blue: #0d1b2a;
+            --gold: #c29738;
+            --light-cream: #fdfaf5;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+        
+        body {
+            margin: 0; padding: 0; background-color: var(--light-cream);
+            font-family: 'Tajawal', sans-serif; color: var(--dark-blue);
+            line-height: 1.6;
+        }
+
+        /*Header*/
+        header {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, #1b263b 100%);
+            padding: 40px 20px; text-align: center;
+            border-bottom: 6px solid var(--gold);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo-img {
+            width: 120px; height: 120px; border-radius: 50%;
+            border: 4px solid var(--gold); margin-bottom: 15px;
+            object-fit: cover; box-shadow: 0 0 15px rgba(194, 151, 56, 0.5);
+        }
+
+        h1 { font-family: 'Amiri', serif; color: var(--gold); margin: 0; font-size: 2.5rem; }
+        
+        .dev-tag {
+            display: inline-block; background: rgba(194, 151, 56, 0.15);
+            color: var(--gold); padding: 6px 25px; border-radius: 25px;
+            margin-top: 12px; font-weight: 800; border: 1px solid var(--gold);
+        }
+
+        /*Sticky Toolbar*/
+        .toolbar {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px); padding: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: flex; flex-direction: column; align-items: center; gap: 15px;
+        }
+
+        #searchInput {
+            width: 90%; max-width: 600px; padding: 14px 25px;
+            border-radius: 30px; border: 2px solid #eee;
+            font-size: 1.1rem; outline: none; font-family: 'Tajawal';
+        }
+
+        #searchInput:focus { border-color: var(--gold); box-shadow: 0 0 10px rgba(194,151,56,0.2); }
+
+        .nav-scroll {
+            display: flex; overflow-x: auto; width: 100%;
+            justify-content: center; gap: 10px; padding: 5px;
+        }
+
+        .nav-scroll::-webkit-scrollbar { display: none; }
+
+        .filter-btn {
+            white-space: nowrap; padding: 10px 22px; border-radius: 25px;
+            border: 2px solid var(--dark-blue); background: transparent;
+            color: var(--dark-blue); cursor: pointer; font-weight: bold;
+        }
+
+        .filter-btn.active { background: var(--dark-blue); color: var(--white); }
+
+        /*Content*/
+        .stats { text-align: center; margin: 20px 0; color: #666; font-weight: bold; }
+
+        .main-container { max-width: 1200px; margin: 0 auto; padding: 0 20px 50px; }
+
+        .hadith-list {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .hadith-card {
+            background: var(--white); padding: 30px; border-radius: 20px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+            border-top: 5px solid var(--gold);
+            position: relative; display: flex; flex-direction: column;
+        }
+
+        .hadith-card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(0,0,0,0.1); }
+
+        .hadith-text {
+            font-family: 'Amiri', serif; font-size: 1.6rem;
+            line-height: 1.8; color: #222; margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .card-meta {
+            margin-top: auto; padding-top: 15px;
+            border-top: 1px dashed #eee; display: flex;
+            justify-content: space-between; font-size: 0.85rem; color: #888;
+        }
+
+        .tag { background: #f0f0f0; padding: 2px 10px; border-radius: 10px; color: var(--dark-blue); }
+
+        footer {
+            background: var(--dark-blue); color: var(--white);
+            padding: 40px 20px; text-align: center; margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .hadith-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="mysteron.jpeg" alt="Logo" class="logo-img">
+        <h1>موسوعة الإمام جعفر الصادق (ع)</h1>
+        <div class="dev-tag">بإشراف المطور عبدالله فراس</div>
+    </header>
+
+    <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="ابحث عن كلمة، حديث، أو موضوع..." onkeyup="app.search()">
+        <div class="nav-scroll">
+            <button class="filter-btn active" onclick="app.filter('الكل', this)">جميع الأبواب</button>
+            <button class="filter-btn" onclick="app.filter('توحيد', this)">باب التوحيد</button>
+            <button class="filter-btn" onclick="app.filter('أخلاق', this)">باب الأخلاق</button>
+            <button class="filter-btn" onclick="app.filter('علم', this)">باب العلم</button>
+            <button class="filter-btn" onclick="app.filter('طب', this)">باب الطب</button>
+            <button class="filter-btn" onclick="app.filter('اجتماع', this)">باب الاجتماع</button>
+        </div>
+    </div>
+
+    <div class="stats" id="counter"></div>
+
+    <main class="main-container">
+        <div id="hadith-container" class="hadith-list"></div>
+    </main>
+
+    <footer>
+        <p>تمت البرمجة والتطوير بواسطة عبدالله فراس &copy; 2026</p>
+        <p style="font-size: 0.8rem; opacity: 0.7;">حقوق النشر محفوظة - يمنع الاقتباس بدون ذكر المطور</p>
+    </footer>
+
+    <script>
+        const hadiths = [
+            // توحيد
+            { t: "أوّل عبادة الله معرفته، وأصل معرفة الله توحيده.", c: "توحيد" },
+            { t: "القلب حرم الله، فلا تسكن حرم الله غير الله.", c: "توحيد" },
+            { t: "من عرف الله خاف الله، ومن خاف الله سخت نفسه عن الدنيا.", c: "توحيد" },
+            { t: "إنّ الله خلو من خلقه وخلقه خلو منه.", c: "توحيد" },
+            
+            // أخلاق
+            { t: "أحبّ إخواني إليّ من أهدى إليّ عيوبي.", c: "أخلاق" },
+            { t: "صنائع المعروف تقي مصارع السوء.", c: "أخلاق" },
+            { t: "ليس منّا من لم يحاسب نفسه في كلّ يوم.", c: "أخلاق" },
+            { t: "من صدق لسانه زكى عمله، ومن حسنت نيته زيد في رزقه.", c: "أخلاق" },
+            { t: "الصبر رأس الإيمان، فإذا ذهب الصبر ذهب الإيمان.", c: "أخلاق" },
+            { t: "الغضب مفتاح كل شر.", c: "أخلاق" },
+            { t: "إن الله يعطي الدنيا من يحب ومن يبغض، ولا يعطي الإيمان إلا من أحب.", c: "أخلاق" },
+            
+            // علم
+            { t: "العلم مقرون إلى العمل، فمن علم عمل ومن عمل علم.", c: "علم" },
+            { t: "اكتبوا فإنّكم لا تحفظون حتّى تكتبوا.", c: "علم" },
+            { t: "إذا أراد الله بعبد خيراً فقّهه في الدين.", c: "علم" },
+            { t: "العلم كنوز والمفاتيح السؤال، فاسألوا يرحمكم الله.", c: "علم" },
+            { t: "عالم ينتفع بعلمه أفضل من سبعين ألف عابد.", c: "علم" },
+            { t: "طلبة العلم ثلاثة: فاعرفهم بأعيانهم وصفاتهم: صنف يطلبه للجهل والمراء، وصنف يطلبه للاستطالة والختال، وصنف يطلبه للفقه والعقل.", c: "علم" },
+            
+            // طب
+            { t: "لو يعلم الناس ما في التفاح، ما داووا مرضاه إلا به.", c: "طب" },
+            { t: "أصل كل داء البرودة، وأصل كل دواء الحرارة.", c: "طب" },
+            { t: "اغسلوا أيديكم قبل الطعام وبعده فإنه ينفي الفقر ويزيد في العمر.", c: "طب" },
+            { t: "من بدأ بالملح في أول الطعام دفع الله عنه سبعين نوعاً من البلاء.", c: "طب" },
+            { t: "عليكم بالهندباء، فإنه يقطر عليه قطرة من الجنة في كل يوم.", c: "طب" },
+            { t: "اللحم باللبن يذهب بالداء من الجسد.", c: "طب" },
+            
+            // اجتماع
+            { t: "عزّ المؤمن استغناؤه عن الناس.", c: "اجتماع" },
+            { t: "من لقى المسلمين بوجهين ولسانين، جاء يوم القيامة وله لسانان من نار.", c: "اجتماع" },
+            { t: "بروا آباءكم يبركم أبناؤكم، وعفوا عن نساء الناس تعف نساؤكم.", c: "اجتماع" },
+            { t: "صداقة يوماً صلة، وصداقة شهر قرابة، وصداقة سنة رحم ماسّة.", c: "اجتماع" },
+            { t: "لا تفتش الناس عن أديانهم فتبقى بلا صديق.", c: "اجتماع" }
+        ];
+
+        const app = {
+            currentTab: 'الكل',
+            
+            init: function() {
+                this.render(hadiths);
+            },
+
+            render: function(list) {
+                const container = document.getElementById('hadith-container');
+                const counter = document.getElementById('counter');
+                
+                counter.innerText = `عدد الأحاديث المعروضة: ${list.length}`;
+                container.innerHTML = list.map(h => `
+                    <div class="hadith-card">
+                        <div class="hadith-text">${h.t}</div>
+                        <div class="card-meta">
+                            <span class="tag"># ${h.c}</span>
+                            <span>الإمام الصادق (ع)</span>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            filter: function(cat, btn) {
+                this.currentTab = cat;
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filtered = (cat === 'الكل') ? hadiths : hadiths.filter(h => h.c === cat);
+                this.render(filtered);
+            },
+
+            search: function() {
+                const term = document.getElementById('searchInput').value.trim().toLowerCase();
+                const filtered = hadiths.filter(h => 
+                    (h.t.includes(term) || h.c.includes(term)) && 
+                    (this.currentTab === 'الكل' || h.c === this.currentTab)
+                );
+                this.render(filtered);
+            }
+        };
+
+        window.onload = () => app.init();
+    </script>
+</body>
+</html>
